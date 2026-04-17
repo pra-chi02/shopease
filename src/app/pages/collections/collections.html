@@ -1,0 +1,20 @@
+<h2 class="title">Explore Collections</h2>
+
+<div class="collections-container">
+
+  <div 
+    class="collection-card"
+    *ngFor="let col of collections"
+    (click)="openCollection(col)"
+  >
+
+    <img [src]="col.image">
+
+    <div class="overlay">
+      <h3>{{ col.name }}</h3>
+      <button>Explore →</button>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,146 @@
+/* TITLE */
+.cart-title {
+  text-align: center;
+  margin: 30px 0;
+}
+
+/* LAYOUT */
+.cart-container {
+  display: flex;
+  gap: 30px;
+  padding: 20px 8%;
+}
+
+/* ================= ITEMS ================= */
+.cart-items {
+  flex: 2;
+}
+
+/* CARD */
+.cart-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 15px;
+
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+
+  position: relative;
+}
+
+/* IMAGE */
+.cart-card img {
+  width: 100px;
+  border-radius: 10px;
+}
+
+/* DETAILS */
+.details h4 {
+  margin-bottom: 5px;
+}
+
+.details p {
+  color: #777;
+}
+
+/* QUANTITY */
+.qty-box {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.qty-box button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: #ff3f6c;
+  color: #fff;
+  cursor: pointer;
+}
+
+.qty-box span {
+  padding: 0 10px;
+}
+
+/* REMOVE */
+.remove {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* ================= SUMMARY ================= */
+.summary {
+  flex: 1;
+  background: #fff;
+  padding: 20px;
+
+  border-radius: 12px;
+  height: fit-content;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.summary h3 {
+  margin-bottom: 15px;
+}
+
+/* ROW */
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.checkout-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  background: #ff3f6c;
+  color: #fff;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.clear-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+}
+
+/* ================= EMPTY ================= */
+.empty-cart {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.empty-cart a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #ff3f6c;
+  color: #fff;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .cart-container {
+    flex-direction: column;
+  }
+}

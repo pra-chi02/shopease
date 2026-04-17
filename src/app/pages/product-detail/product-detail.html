@@ -1,0 +1,41 @@
+<div class="product-container" *ngIf="product">
+
+  <!-- LEFT: IMAGES -->
+  <div class="image-section">
+    <img class="main-img" [src]="product.image">
+
+    <div class="thumbs">
+      <img *ngFor="let img of product.images" [src]="img">
+    </div>
+  </div>
+
+  <!-- RIGHT: DETAILS -->
+  <div class="details">
+
+    <h2>{{ product.name }}</h2>
+
+    <div class="price">
+      ₹{{ product.price - (product.price * product.discount / 100) }}
+      <span class="old">₹{{ product.price }}</span>
+      <span class="off">{{ product.discount }}% OFF</span>
+    </div>
+
+    <!-- SIZE -->
+    <h4>Select Size</h4>
+    <div class="sizes">
+      <span 
+        *ngFor="let s of ['S','M','L','XL']"
+        [class.active]="selectedSize === s"
+        (click)="selectSize(s)">
+        {{ s }}
+      </span>
+    </div>
+
+    <!-- BUTTON -->
+    <button class="cart-btn" (click)="addToCart()">
+      Add to Cart
+    </button>
+
+  </div>
+
+</div>

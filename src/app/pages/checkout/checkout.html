@@ -1,0 +1,60 @@
+<h2 class="title">Checkout 🧾</h2>
+
+<div class="checkout-container">
+
+  <!-- ================= LEFT (FORM) ================= -->
+  <div class="checkout-form">
+
+    <h3>Shipping Details</h3>
+
+    <input type="text" placeholder="Full Name" [(ngModel)]="form.name">
+    <input type="text" placeholder="Phone Number" [(ngModel)]="form.phone">
+    <textarea placeholder="Address" [(ngModel)]="form.address"></textarea>
+
+    <input type="text" placeholder="City" [(ngModel)]="form.city">
+    <input type="text" placeholder="Pincode" [(ngModel)]="form.pincode">
+
+    <!-- PAYMENT -->
+    <h3>Payment Method</h3>
+
+    <label>
+      <input type="radio" value="cod" [(ngModel)]="form.payment">
+      Cash on Delivery
+    </label>
+
+    <label>
+      <input type="radio" value="card" [(ngModel)]="form.payment">
+      Credit / Debit Card
+    </label>
+
+    <label>
+      <input type="radio" value="upi" [(ngModel)]="form.payment">
+      UPI
+    </label>
+
+  </div>
+
+  <!-- ================= RIGHT (SUMMARY) ================= -->
+  <div class="summary">
+
+    <h3>Order Summary</h3>
+
+    <div class="item" *ngFor="let item of cartItems">
+      <span>{{ item.name }} x {{ item.qty }}</span>
+      <span>₹{{ item.price * item.qty }}</span>
+    </div>
+
+    <hr>
+
+    <div class="total">
+      <span>Total</span>
+      <span>₹{{ total }}</span>
+    </div>
+
+    <button class="place-order" (click)="placeOrder()">
+      Place Order
+    </button>
+
+  </div>
+
+</div>

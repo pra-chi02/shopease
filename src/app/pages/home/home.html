@@ -1,0 +1,142 @@
+<!-- ================= HERO ================= -->
+<section class="hero">
+
+  <div class="slides">
+    <img *ngFor="let slide of slides; let i = index"
+         [src]="slide.image"
+         [class.active]="i === currentIndex"
+         alt="banner">
+  </div>
+
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <h1>{{ slides[currentIndex].title }}</h1>
+    <p>{{ slides[currentIndex].subtitle }}</p>
+
+    <div class="hero-buttons">
+      <a routerLink="/shop" class="btn primary">Shop Now</a>
+      <a routerLink="/collections" class="btn outline">Explore</a>
+    </div>
+  </div>
+
+  <button class="arrow left" (click)="prev()">❮</button>
+  <button class="arrow right" (click)="next()">❯</button>
+
+  <div class="dots">
+    <span *ngFor="let slide of slides; let i = index"
+          [class.active]="i === currentIndex"
+          (click)="goTo(i)">
+    </span>
+  </div>
+
+</section>
+
+
+<!-- ================= BENEFITS ================= -->
+<section class="benefits">
+
+  <div class="benefit">
+    <span>💰</span>
+    <p><strong>10% Cashback</strong><br>on all orders</p>
+  </div>
+
+  <div class="benefit">
+    <span>📦</span>
+    <p><strong>30 Days Returns</strong><br>& Exchanges</p>
+  </div>
+
+  <div class="benefit">
+    <span>🚚</span>
+    <p><strong>Free Shipping</strong><br>on all products</p>
+  </div>
+
+</section>
+
+
+<!-- ================= CATEGORIES ================= -->
+<section class="categories">
+
+  <h2 class="section-title">Shop By Style</h2>
+
+  <div class="category-grid">
+    <div class="category-card" *ngFor="let c of categories">
+      <img [src]="c.image" alt="category">
+
+      <div class="category-overlay">
+        <h3>{{ c.name }}</h3>
+        <a routerLink="/shop">Shop Now →</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products">
+
+  <h2 class="section-title">Latest Drops 🔥</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card" *ngFor="let p of latestProducts">
+
+      <div class="img-box">
+        <img [src]="p.image" alt="product">
+
+        <button class="cart-btn" (click)="add(p)">
+          Add to Cart
+        </button>
+      </div>
+
+      <h4>{{ p.name }}</h4>
+      <p class="price">₹{{ p.price }}</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= PROMO ================= -->
+<section class="promo">
+  <h2>Upgrade Your Style 🚀</h2>
+  <p>Discover trending outfits curated just for you</p>
+  <a routerLink="/shop" class="btn primary">Start Shopping</a>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+  <div class="footer-grid">
+
+    <div>
+      <h3>ShopEase</h3>
+      <p>Your fashion destination</p>
+    </div>
+
+    <div>
+      <h4>Shop</h4>
+      <a routerLink="/men">Men</a>
+      <a routerLink="/collections">Collections</a>
+    </div>
+
+    <div>
+      <h4>Support</h4>
+      <a href="#">Contact</a>
+      <a href="#">Returns</a>
+    </div>
+
+    <div>
+      <h4>Follow</h4>
+      <p>Instagram | Facebook</p>
+    </div>
+
+  </div>
+
+  <p class="copyright">© 2026 ShopEase</p>
+
+</footer>

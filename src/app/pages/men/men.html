@@ -1,0 +1,81 @@
+<h2 class="title">
+  {{ category ? (category | titlecase) : 'All Men Products' }}
+</h2>
+
+<div class="container">
+
+  <!-- ================= SIDEBAR ================= -->
+  <div class="sidebar">
+
+    <h3>Categories</h3>
+
+    <a routerLink="/men" routerLinkActive="active">All</a>
+    <a routerLink="/men/tshirts" routerLinkActive="active">T-Shirts</a>
+    <a routerLink="/men/shirts" routerLinkActive="active">Shirts</a>
+    <a routerLink="/men/hoodies" routerLinkActive="active">Hoodies</a>
+    <a routerLink="/men/jeans" routerLinkActive="active">Jeans</a>
+    <a routerLink="/men/joggers" routerLinkActive="active">Joggers</a>
+    <a routerLink="/men/sneakers" routerLinkActive="active">Sneakers</a>
+
+    <!-- PRICE FILTER -->
+    <h3>Price</h3>
+    <input type="range" min="0" max="2000" [(ngModel)]="maxPrice">
+    <p>Up to ₹{{ maxPrice }}</p>
+
+  </div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+
+      <!-- SEARCH -->
+      <input 
+        type="text" 
+        placeholder="Search products..."
+        [(ngModel)]="searchText"
+      />
+
+      <!-- SORT -->
+      <select [(ngModel)]="sortOption">
+        <option value="">Sort</option>
+        <option value="low">Price Low → High</option>
+        <option value="high">Price High → Low</option>
+      </select>
+
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="product-grid">
+
+      <div class="product-card" *ngFor="let p of finalProducts">
+
+        <!-- IMAGE -->
+        <div class="img-box">
+          <img [src]="p.image">
+
+          <!-- WISHLIST -->
+          <span class="wishlist">♡</span>
+
+          <!-- HOVER BUTTON -->
+          <button class="cart-btn" (click)="add(p)">
+            Add to Cart
+          </button>
+        </div>
+
+        <h4>{{ p.name }}</h4>
+        <p>₹{{ p.price }}</p>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    <p *ngIf="finalProducts.length === 0" class="empty">
+      No products found 😢
+    </p>
+
+  </div>
+
+</div>

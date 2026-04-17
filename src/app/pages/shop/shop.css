@@ -1,0 +1,16 @@
+/* SEARCH */
+.search-box {
+  width: 300px;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  border-radius: 25px;
+  border: 1px solid #ddd;
+  outline: none;
+}
+
+/* NO RESULT */
+.no-result {
+  text-align: center;
+  margin-top: 20px;
+  color: #999;
+}

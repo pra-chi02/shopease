@@ -1,0 +1,172 @@
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 8%;
+
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.85);
+
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* LOGO */
+.logo {
+  font-size: 1.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* LINKS */
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  position: relative;
+}
+
+/* UNDERLINE */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 0;
+  background: #ff3f6c;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* DROPDOWN */
+.dropdown {
+  position: relative;
+}
+
+.arrow {
+  font-size: 0.7rem;
+}
+
+/* MEGA MENU */
+.mega-menu {
+  position: absolute;
+  top: 60px;
+  left: 0;
+
+  display: flex;
+  gap: 40px;
+  padding: 20px;
+  width: 500px;
+
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: 0.3s;
+}
+
+.mega-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menu-column h4 {
+  margin-bottom: 10px;
+}
+
+.menu-column a {
+  display: block;
+  margin-bottom: 6px;
+  color: #555;
+}
+
+.menu-column a:hover {
+  color: #ff3f6c;
+}
+
+/* RIGHT */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* SEARCH */
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  padding: 8px 35px 8px 15px;
+  border-radius: 25px;
+  border: 1px solid #ddd;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* ICONS */
+.icons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.icon {
+  cursor: pointer;
+}
+
+/* CART */
+.cart-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+/* CHECKOUT ICON */
+.checkout-icon {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* BADGE */
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #ff3f6c;
+  color: #fff;
+  font-size: 10px;
+  padding: 3px 6px;
+  border-radius: 50%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+}

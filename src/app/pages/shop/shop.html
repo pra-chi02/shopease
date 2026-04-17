@@ -1,0 +1,28 @@
+<h2 class="title">Shop All Products</h2>
+
+<div class="shop-container">
+
+  <!-- SEARCH BAR -->
+  <input
+    type="text"
+    placeholder="Search products..."
+    [(ngModel)]="searchText"
+    class="search-box"
+  />
+
+  <!-- PRODUCT GRID -->
+  <div class="product-grid">
+
+    <app-product-card
+      *ngFor="let product of filteredProducts"
+      [product]="product">
+    </app-product-card>
+
+  </div>
+
+  <!-- NO RESULTS -->
+  <p *ngIf="filteredProducts.length === 0" class="no-result">
+    No products found 😢
+  </p>
+
+</div>
